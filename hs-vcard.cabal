@@ -21,3 +21,16 @@ library
 
   ghc-options:     -Wall -fwarn-tabs
   hs-source-dirs:  src
+
+test-suite hs-vcard-test
+  type:               exitcode-stdio-1.0
+  main-is:            Spec.hs
+  build-depends:
+    , base      >=3 && <5
+    , hs-vcard
+    , hspec
+    , time
+
+  ghc-options:        -Wall -fwarn-tabs
+  hs-source-dirs:     test
+  default-extensions: OverloadedStrings
