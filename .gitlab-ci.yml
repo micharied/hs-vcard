@@ -1,0 +1,4 @@
+build:
+  image: nixpkgs/nix-flakes@sha256:36c73c64810ba32ed3440bca73a77906c7d05418ca4ae63974289c2b3afd2271
+  script:
+    - nix build -L
