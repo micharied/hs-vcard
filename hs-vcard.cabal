@@ -1,0 +1,23 @@
+cabal-version: 3.4
+name:          hs-vcard
+version:       0.1
+homepage:      https://active-group.de/
+synopsis:      Implements the RFC 2426 vCard 3.0 spec
+description:   Implements the RFC 2426 vCard 3.0 spec
+license:       BSD-3-Clause
+license-file:  LICENSE
+author:        Active Group GmbH
+maintainer:    Micha Riedlinger <micha.riedlinger@active-group.de>
+copyright:     (c) 2025 Active Group GmbH
+category:      Text
+build-type:    Simple
+
+library
+  exposed-modules: Text.VCard
+  build-depends:
+    , base        >=3 && <5
+    , old-locale
+    , time
+
+  ghc-options:     -Wall -fwarn-tabs
+  hs-source-dirs:  src

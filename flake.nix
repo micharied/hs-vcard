@@ -13,12 +13,12 @@
         pkgs = import nixpkgs { inherit system; };
         inherit (pkgs) lib;
         haskellPackages = pkgs.haskellPackages;
-        vcard = haskellPackages.callCabal2nix "vcard" (lib.cleanSource ./.) { };
+        hs-vcard = haskellPackages.callCabal2nix "hs-vcard" (lib.cleanSource ./.) { };
       in {
-        packages = { default = vcard; };
+        packages = { default = hs-vcard; };
 
         devShells.default = pkgs.haskellPackages.shellFor  {
-          packages = p: [ vcard ];
+          packages = p: [ hs-vcard ];
           buildInputs = [
             haskellPackages.fourmolu
             haskellPackages.cabal-install

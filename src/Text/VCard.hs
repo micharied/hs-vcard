@@ -14,7 +14,7 @@ module Text.VCard
 
 import Data.List (intercalate)
 import Data.Time (UTCTime, TimeZone, FormatTime, formatTime)
-import System.Locale (defaultTimeLocale)
+import Data.Time.Format (defaultTimeLocale)
 
 -- | Calling @show@ on @VCard@ will output a RFC 2426-compliant VCard that
 -- can, for example, be easily saved to a file and imported by any supporting
