@@ -2,8 +2,12 @@ cabal-version: 3.4
 name:          hs-vcard
 version:       0.1
 homepage:      https://active-group.de/
-synopsis:      Implements the RFC 2426 vCard 3.0 spec
-description:   Implements the RFC 2426 vCard 3.0 spec
+synopsis:
+  Implements the RFC 2426 vCard 3.0 spec and RCF 6350 vCard 4.0 spec
+
+description:
+  Implements the RFC 2426 vCard 3.0 spec and RCF 6350 vCard 4.0 spec
+
 license:       BSD-3-Clause
 license-file:  LICENSE
 author:        Active Group GmbH
@@ -15,8 +19,9 @@ build-type:    Simple
 library
   exposed-modules: Text.VCard
   build-depends:
-    , base        >=3 && <5
+    , base        >=3   && <5
     , old-locale
+    , text        >=1.2 && <2
     , time
 
   ghc-options:     -Wall -fwarn-tabs
@@ -25,12 +30,17 @@ library
 test-suite hs-vcard-test
   type:               exitcode-stdio-1.0
   main-is:            Spec.hs
+  other-modules:      Text.VCardSpec
   build-depends:
-    , base      >=3 && <5
+    , base               >=3   && <5
+    , generic-arbitrary
     , hs-vcard
     , hspec
+    , QuickCheck
+    , text               >=1.2 && <2
     , time
 
   ghc-options:        -Wall -fwarn-tabs
+  build-tool-depends: hspec-discover:hspec-discover
   hs-source-dirs:     test
   default-extensions: OverloadedStrings
