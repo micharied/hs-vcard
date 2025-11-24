@@ -20,7 +20,6 @@ library
   exposed-modules: Text.VCard
   build-depends:
     , base
-    , old-locale
     , text
     , time
 
