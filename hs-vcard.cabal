@@ -32,12 +32,12 @@ test-suite hs-vcard-test
   main-is:            Spec.hs
   other-modules:      Text.VCardSpec
   build-depends:
-    , base               >=3   && <5
+    , base               
     , generic-arbitrary
     , hs-vcard
     , hspec
     , QuickCheck
-    , text               >=1.2 && <2
+    , text               
     , time
 
   ghc-options:        -Wall -fwarn-tabs
