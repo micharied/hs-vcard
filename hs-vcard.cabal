@@ -19,9 +19,9 @@ build-type:    Simple
 library
   exposed-modules: Text.VCard
   build-depends:
-    , base        >=3   && <5
+    , base
     , old-locale
-    , text        >=1.2 && <2
+    , text
     , time
 
   ghc-options:     -Wall -fwarn-tabs
@@ -32,12 +32,12 @@ test-suite hs-vcard-test
   main-is:            Spec.hs
   other-modules:      Text.VCardSpec
   build-depends:
-    , base               
+    , base
     , generic-arbitrary
     , hs-vcard
     , hspec
     , QuickCheck
-    , text               
+    , text
     , time
 
   ghc-options:        -Wall -fwarn-tabs
