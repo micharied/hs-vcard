@@ -4,30 +4,54 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
+    flake-parts.url = "github:hercules-ci/flake-parts";
   };
 
-  outputs = { self, nixpkgs, flake-utils, ... }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = import nixpkgs { inherit system; };
-        inherit (pkgs) lib;
-        haskellPackages = pkgs.haskellPackages;
-        hs-vcard = haskellPackages.callCabal2nix "hs-vcard" (lib.cleanSource ./.) { };
-      in {
-        packages = { default = hs-vcard; };
+  outputs = inputs@{ flake-parts, nixpkgs, ... }:
+    let
+      overlays = [
+        (final: prev: {
+          haskellPackages = prev.haskellPackages.extend (hself: _hsuper: {
+            hs-vcard = hself.callCabal2nix "hs-vcard" (prev.lib.cleanSource ./) { };
+          });
+        })`
+      ];
+    in flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
 
-        devShells.default = pkgs.haskellPackages.shellFor  {
-          packages = p: [ hs-vcard ];
-          buildInputs = [
-            haskellPackages.fourmolu
-            haskellPackages.cabal-install
-            haskellPackages.ghc
-            haskellPackages.hlint
-            haskellPackages.ghcid
-            haskellPackages.haskell-language-server
-            haskellPackages.cabal-fmt
-          ];
+      flake.overlays.default = nixpkgs.lib.composeManyExtensions overlays;
+
+      perSystem = { system, pkgs, ... }:
+        let
+          package = pkgs.haskellPackages.hs-vcard;
+        in {
+          _module.args.pkgs = import inputs.nixpkgs {
+            inherit system overlays;
+            config = { };
+          };
+
+          packages.default = package;
+
+          devShells.default = pkgs.haskellPackages.shellFor {
+            packages = _p: [ package ];
+            withHoogle = true;
+            nativeBuildInputs = [
+              pkgs.cabal-install
+              pkgs.haskell-language-server
+              pkgs.ghcid
+              pkgs.pkg-config
+              pkgs.haskellPackages.fourmolu
+              pkgs.haskellPackages.hlint
+              pkgs.haskellPackages.cabal-fmt
+            ];
+          };
+
+          formatter = pkgs.nixpkgs-fmt;
         };
-      });
+    };
 }
