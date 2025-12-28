@@ -12,9 +12,9 @@
       overlays = [
         (final: prev: {
           haskellPackages = prev.haskellPackages.extend (hself: _hsuper: {
-            hs-vcard = hself.callCabal2nix "hs-vcard" (prev.lib.cleanSource ./) { };
+            hs-vcard = hself.callCabal2nix "hs-vcard" (prev.lib.cleanSource ./.) { };
           });
-        })`
+        })
       ];
     in flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
